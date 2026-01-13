@@ -37,3 +37,14 @@ New-ADUser -GivenName $FirstName -Surname $LastName -Name $FullName `
 -SamAccountName $WinNTUserId -UserPrincipalName $UserId `
 -AccountPassword $Password -Enabled 1
 ```
+
+## Skripti, jolla luodaan käyttäjätilit CSV-tiedostosta
+
+```
+$Password = ConvertTo-SecureString "Q2werty7" -AsPlainText -Force
+
+$UserData = Import-Csv -Path "C:\Users\Administrator\Documents\NewUsers2.csv" `
+-Delimiter ";" -Encoding Default
+
+$UserData | Out-GridView
+```

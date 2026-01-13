@@ -1,4 +1,4 @@
-## Haetaan konetilit ja lisätään ne Csv-tiedostoon ja näytetään tulokset taulukossa
+## Haetaan kaikkien tietokoneiden tiedot AD:sta ja tallennetaan ne CSV-tiedostoon
 
 ``` 
 # Muuttuja tiedostoon nimi ja polku

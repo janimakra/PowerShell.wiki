@@ -9,6 +9,10 @@ Get-ADUser -Filter * | Get-Member
 ### Vaihtoehto 2
 ```
 Get-ADUser -Identity mikko.mallikas
+
+### Tämä komento lisätään käyttöön kun haluat luoda käyttäjiä salasanan kanssa.
+```
+$UserData | New-ADUser -AccountPassword $Password -Enabled 1
 ```
 
 ## Käyttäjän luominen skriptin perusteella

@@ -4,7 +4,7 @@
 # Muuttuja tiedostoon nimi ja polku
 $Tiedosto = "C:\Users\Administrator\Documents\konetilit.csv"
 
-# Muuttuja, johon tallennetaan konelista
+# Muuttuja johon tallennetaan konelista
 $Konelista = Get-ADComputer -Filter *
 
 # Näytetään tulokset koneen ruudulla 

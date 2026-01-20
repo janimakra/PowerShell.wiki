@@ -81,3 +81,18 @@ foreach($Jäsen in $JäsenLista)
 }
 Write-Host "Valmis"
 ```
+
+```
+# Poistetaan AD:n käyttäjätilejä CSV-tiedoston perusteella
+
+$Polku = Read-Host "Tiedosto, josta poistettavat henkilöt löytyvät on"
+
+$Henkilölista = Import-Csv -Encoding Default -Path $Polku
+
+foreach($Henkilö in $Henkilölista)
+{
+    $Identity = $Henkilö.SamAccountName
+    Remove-ADuser -Identity $Identity -Confirm:0
+    Write-Warning "Poistettiin käyttäjä $Identity"
+}
+```

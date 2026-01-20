@@ -55,7 +55,7 @@ $UserData | Out-GridView
 $UserData | New-ADUser -AccountPassword $Password -Enabled 1
 ```
 
-
+```
 # Luodaan uusi ryhmä projektille
 
 # Kysytään luotavan ryhmän nimi
@@ -80,3 +80,4 @@ foreach($Jäsen in $JäsenLista)
     Write-Host "Lisättiin $($Jäsen.SamAccountName) ryhmään $RyhmänNimi"
 }
 Write-Host "Valmis"
+```

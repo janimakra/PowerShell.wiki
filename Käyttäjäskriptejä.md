@@ -55,6 +55,8 @@ $UserData | Out-GridView
 $UserData | New-ADUser -AccountPassword $Password -Enabled 1
 ```
 
+## Luodaan ryhmä joka lisää myös rooleja siihen.
+
 ```
 # Luodaan uusi ryhmä projektille
 
@@ -81,6 +83,7 @@ foreach($Jäsen in $JäsenLista)
 }
 Write-Host "Valmis"
 ```
+## Skripti jolla poistetaan paljon käyttäjiä kerralla.
 
 ```
 # Poistetaan AD:n käyttäjätilejä CSV-tiedoston perusteella

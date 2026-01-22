@@ -5,6 +5,10 @@
 ```
 Get-ADUser -Filter * | Get-Member
 ```
+### Vaihtoehto 2
+```
+Get-ADUser -Identity mikko.mallikas
+```
 
 ## Käyttäjän luominen skriptin perusteella
 
@@ -31,11 +35,6 @@ $UserId = "mikko.mallikas@net2.intra"
 New-ADUser -GivenName $FirstName -Surname $LastName -Name $FullName `
 -SamAccountName $WinNTUserId -UserPrincipalName $UserId `
 -AccountPassword $Password -Enabled 1
-```
-
-### Vaihtoehto 2
-```
-Get-ADUser -Identity mikko.mallikas
 ```
 
 ## Skripti, jolla luodaan käyttäjätilit CSV-tiedostosta

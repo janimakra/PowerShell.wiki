@@ -47,12 +47,8 @@ $UserData = Import-Csv -Path "C:\Users\Administrator\Documents\NewUsers2.csv" `
 -Delimiter ";" -Encoding Default
 
 $UserData | Out-GridView
-```
-
-### Tämä komento lisätään käyttöön kun haluat luoda käyttäjiä salasanan kanssa.
-
-```
 $UserData | New-ADUser -AccountPassword $Password -Enabled 1
+
 ```
 
 ### Luodaan ryhmä joka lisää myös rooleja siihen.

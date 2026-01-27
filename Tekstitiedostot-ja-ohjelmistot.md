@@ -15,6 +15,7 @@ $Konelista | Export-Csv -Path $Tiedosto -Delimiter ";" -Encoding Unicode
  
 ```
 
+```
 # Skripti AD:n ryhmien ja niiden jäsenten dokumentointiin
 # =======================================================
 
@@ -32,7 +33,7 @@ forEach($Ryhmä in $Ryhmät)
 {
     # Tallennetaan ryhmän jäsenet muuttujaan
     $Jäsenet = Get-ADGroupMember -Identity $Ryhmä.SamAccountName
-    Write-Information "Haetaan jäsentiedot ryhmästä $Ryhmä"
+    Write-Host "Haetaan jäsentiedot ryhmästä $Ryhmä"
     
     # Luodaan silmukka, jossa käsitellään jäsenet yksitellen
     forEach($Jäsen in $Jäsenet)
@@ -47,3 +48,4 @@ forEach($Ryhmä in $Ryhmät)
 
 $Tulokset | Export-Csv -Path $CsvTiedosto -Delimiter ":" -Encoding Unicode
 Write-Information "Ryhmät ja niiden jäsenet tallennettu tiedostoon $Csvtiedosto"
+```

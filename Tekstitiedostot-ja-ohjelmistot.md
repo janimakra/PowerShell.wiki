@@ -15,9 +15,9 @@ $Konelista | Export-Csv -Path $Tiedosto -Delimiter ";" -Encoding Unicode
  
 ```
 
-```
 # Skripti AD:n ryhmien ja niiden jäsenten dokumentointiin
-# =======================================================
+
+```
 
 # Kysytään käyttäjältä, mihin tiedot tallennetaan
 $CsvTiedosto = Read-Host "Anna tiedoston nimi ja polku"

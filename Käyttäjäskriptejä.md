@@ -1,4 +1,6 @@
 ## Käyttäjän luominen skriptin perusteella
+<details>
+<summary>Luodaan salattu salasana</summary>
 
 ```
 # Luodaan salattu salasana
@@ -24,6 +26,8 @@ New-ADUser -GivenName $FirstName -Surname $LastName -Name $FullName `
 -SamAccountName $WinNTUserId -UserPrincipalName $UserId `
 -AccountPassword $Password -Enabled 1
 ```
+</details>
+<details>
 
 ## Skripti, jolla luodaan käyttäjätilit CSV-tiedostosta
 

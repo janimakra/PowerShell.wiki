@@ -27,7 +27,6 @@ New-ADUser -GivenName $FirstName -Surname $LastName -Name $FullName `
 -AccountPassword $Password -Enabled 1
 ```
 </details>
-<details>
 
 ## Skripti, jolla luodaan käyttäjätilit CSV-tiedostosta
 

@@ -165,6 +165,9 @@ $Työ = New-ScheduledTask -Action $Toiminto -Trigger $Käynnistys -Settings (New
 $Työ | Register-ScheduledTask -TaskName "MuutosDokumentointi" -User "NET2\Administrator" -Password "Q2werty7"
 ```
 
+<details>
+   <summary> Ajettu skripti </summary>
+
 ```
 # Kysytään käyttäjältä, mihin tiedot tallennetaan
 $CsvTiedosto = "C:\Users\Administrator\Documents\ADGroupsAndMembers.csv"
@@ -194,3 +197,5 @@ forEach($Ryhmä in $Ryhmät)
 
 $Tulokset | Export-Csv -Path $CsvTiedosto -Delimiter ":" -Encoding Unicode
 ```
+
+</details>

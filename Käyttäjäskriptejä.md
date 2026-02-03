@@ -164,3 +164,33 @@ $Työ = New-ScheduledTask -Action $Toiminto -Trigger $Käynnistys -Settings (New
 # Rekisteröidään työ scheduler-ohjelmaan
 $Työ | Register-ScheduledTask -TaskName "MuutosDokumentointi" -User "NET2\Administrator" -Password "Q2werty7"
 ```
+
+```
+# Kysytään käyttäjältä, mihin tiedot tallennetaan
+$CsvTiedosto = "C:\Users\Administrator\Documents\ADGroupsAndMembers.csv"
+
+# Tallennetaan ryhmät muuttujaan
+$Ryhmät = Get-ADGroup -Filter *
+
+# Luodaan vektorimuuttuja, johon tulokset sijoitetaan
+$Tulokset = @()
+
+# Otetaan ryhmät yksitellen käsittelyyn silmukassa
+forEach($Ryhmä in $Ryhmät)
+{
+    # Tallennetaan ryhmän jäsenet muuttujaan
+    $Jäsenet = Get-ADGroupMember -Identity $Ryhmä.SamAccountName
+    
+    # Luodaan silmukka, jossa käsitellään jäsenet yksitellen
+    forEach($Jäsen in $Jäsenet)
+    {
+        $Tulos = New-Object -TypeName PSObject
+        $Tulos | Add-Member -MemberType NoteProperty -Name Ryhmä -Value $Ryhmä.SamAccountName
+        $Tulos | Add-Member -MemberType NoteProperty -Name Nimi -Value $Jäsen.name
+        $Tulos | Add-Member -MemberType NoteProperty -Name Tunnus -Value $Jäsen.SamAccountName
+        $Tulokset = $Tulokset + $Tulos
+    }
+}
+
+$Tulokset | Export-Csv -Path $CsvTiedosto -Delimiter ":" -Encoding Unicode
+```

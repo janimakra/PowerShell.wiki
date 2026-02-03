@@ -43,6 +43,9 @@ $UserData | New-ADUser -AccountPassword $Password -Enabled 1
 
 ### Luodaan ryhmä joka lisää myös rooleja siihen.
 
+<details>
+<summary>Luodaan uusi ryhmä projektille</summary>
+
 ```
 # Luodaan uusi ryhmä projektille
 
@@ -69,6 +72,8 @@ foreach($Jäsen in $JäsenLista)
 }
 Write-Host "Valmis"
 ```
+</details>
+
 ### Skripti jolla poistetaan paljon käyttäjiä kerralla.
 
 ```

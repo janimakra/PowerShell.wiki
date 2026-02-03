@@ -142,3 +142,25 @@ forEach($Ryhmä in $Ryhmät)
 $Tulokset | Export-Csv -Path $CsvTiedosto -Delimiter ":" -Encoding Unicode
 Write-Information "Ryhmät ja niiden jäsenet tallennettu tiedostoon $Csvtiedosto"
 ```
+
+## Ajastettu skripti
+
+```
+# Ajettavan skriptin nimi ja polku
+$Skripti = "C:\Users\Administrator\Documents\Muutokset.ps1"
+
+# PowerShell-ohjelman polku
+$PSPolku = "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+
+# Määritellään suoritettava toiminto
+$Toiminto = New-ScheduledTaskAction -Execute $PSPolku -Argument "-NonInteractive -NoLogo -NoProfile -File $Skripti"
+
+# Määritellään ajoaikataulu
+$Käynnistys = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Tuesday -At "20:25"
+
+# Määritellään uusi työ scheduler-ohjelman työjonoon
+$Työ = New-ScheduledTask -Action $Toiminto -Trigger $Käynnistys -Settings (New-ScheduledTaskSettingsSet)
+
+# Rekisteröidään työ scheduler-ohjelmaan
+$Työ | Register-ScheduledTask -TaskName "MuutosDokumentointi" -User "NET2\Administrator" -Password "Q2werty7"
+```

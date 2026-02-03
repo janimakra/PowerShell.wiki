@@ -199,3 +199,46 @@ $Tulokset | Export-Csv -Path $CsvTiedosto -Delimiter ":" -Encoding Unicode
 ```
 
 </details>
+
+<details>
+   <summary> Ajettu Skripti 2 </summary>
+
+```
+class GroupAndUserData
+{
+    [String]$GroupName
+    [String]$UserName
+    [String]$UserSamAccountName
+}
+
+# Kysytään käyttäjältä, mihin tiedot tallennetaan
+$CsvTiedosto = "C:\Users\Administrator\Documents\ADGroupsAndMemb.csv"
+
+# Tallennetaan ryhmät muuttujaan
+$Ryhmät = Get-ADGroup -Filter *
+
+# Luodaan vektorimuuttuja, johon tulokset sijoitetaan
+$Oliovektori = @()
+
+# Otetaan ryhmät yksitellen käsittelyyn silmukassa
+forEach($Ryhmä in $Ryhmät)
+{
+    # Tallennetaan ryhmän jäsenet muuttujaan
+    $Jäsenet = Get-ADGroupMember -Identity $Ryhmä.SamAccountName
+    
+    # Luodaan silmukka, jossa käsitellään jäsenet yksitellen
+    forEach($Jäsen in $Jäsenet)
+    {
+        
+        $Olio = [GroupAndUserData]::New()
+        $Olio.UserName = $Ryhmä.SamAccountName
+        $Olio.GroupName = $Jäsen.name
+        $Olio.UserSamAccountName = $Jäsen.SamAccountName
+        $Oliovektori = $Oliovektori + $Olio
+    }
+}
+
+$Oliovektori | Export-Csv -Path $CsvTiedosto -Delimiter ":" -Encoding Unicode
+
+```
+</details>
